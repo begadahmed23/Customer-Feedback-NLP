@@ -1,0 +1,5 @@
+model,split,sentiment_accuracy,sentiment_macro_f1,aspect_micro_f1,aspect_macro_f1,aspect_exact_match,aspect_hamming_loss
+TF-IDF + LR,test,0.552778,0.541976,0.514107,0.540218,0.093056,0.307540
+TF-IDF + LR,challenge,0.566667,0.569923,0.440000,0.479330,0.166667,0.266667
+Joint XLM-R,test,0.827778,0.819152,0.641699,0.640503,0.223611,0.184127
+Joint XLM-R,challenge,0.700000,0.690476,0.461538,0.488090,0.233333,0.233333

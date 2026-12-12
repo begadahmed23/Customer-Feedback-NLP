@@ -24,3 +24,9 @@ Synthetic wording is limited, especially slang, spelling variation, sarcasm and 
 All three should understand the complete pipeline and contribute to the final evaluation.
 
 Model reference: https://huggingface.co/FacebookAI/xlm-roberta-base
+
+## Completed Colab evaluation
+The executed notebook reports test sentiment accuracy 82.78% (baseline 55.28%), macro F1 81.92%, and aspect micro F1 64.17%. On the 30-example challenge set, sentiment accuracy is 70% and aspect micro F1 46.15%. The exported model reload check passed in Colab. Metrics are transcribed from the executed notebook output (rounded as displayed where applicable). The initial dependency install failed on sentencepiece, but the preinstalled Colab environment allowed training and export to finish.
+
+## Interactive demo
+See [local demo instructions](demo/README.md). The model archive is intentionally not in GitHub; verify the local artifact before running. The app uses the original trained two-head transformer, no API and no fallback predictions. Mac runtime verification is pending.

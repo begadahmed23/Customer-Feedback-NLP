@@ -1,0 +1,17 @@
+name: customer-feedback-nlp
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: demo/Dockerfile
+    environment:
+      NLP_MODEL_DIR: /model
+    volumes:
+      - type: bind
+        source: ${NLP_MODEL_DIR:-${HOME}/NLP-Project/model}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:8502:8502"

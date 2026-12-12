@@ -1,0 +1,13 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+*.zip
+*.pt
+*.bin
+*.safetensors
+*.joblib
+feedback_artifacts/model/
+feedback_artifacts/checkpoint*/
+.DS_Store

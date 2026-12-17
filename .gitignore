@@ -11,3 +11,9 @@ __pycache__/
 feedback_artifacts/model/
 feedback_artifacts/checkpoint*/
 .DS_Store
+
+# Local rerun outputs and split archive downloads
+feedback_artifacts_rerun/
+NLP_Export_Parts/
+*.zip.part*
+artifacts/

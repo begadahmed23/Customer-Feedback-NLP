@@ -67,9 +67,15 @@ with batch:
         st.download_button('Download predictions',df.to_csv(index=False),'feedback_predictions.csv','text/csv')
 with evaluation:
     st.caption('Measured synthetic test and separately authored challenge results; not real-world accuracy.')
-    path=Path(__file__).resolve().parents[1]/'feedback_artifacts'/'model_comparison.csv'
+    path=root/'model_comparison.csv'
+    if path.exists():
+        st.caption('Measured results bundled with this exported model.')
+    else:
+        path=Path(__file__).resolve().parents[1]/'feedback_artifacts'/'model_comparison.csv'
+        st.warning('Historical December 12 results — reference only; may not describe the model currently loaded.')
     if path.exists():
         df=pd.read_csv(path)
         st.dataframe(df,hide_index=True)
         st.bar_chart(df[df.split=='test'].set_index('model')[['sentiment_accuracy','sentiment_macro_f1','aspect_micro_f1']])
 st.caption('Aspect predictions identify mentioned topics, not topic-level sentiment. Scores are not calibrated confidence. Suggestions require human review; no customer outreach is performed.')
+

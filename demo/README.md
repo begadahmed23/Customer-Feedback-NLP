@@ -4,9 +4,9 @@ The demo loads your actual exported encoder, tokenizer, heads and contract. It d
 
 From the repository root on macOS, using Python 3.11 or 3.12:
 
-    python3 -m venv .venv
+    python3.12 -m venv .venv
     source .venv/bin/activate
-    python -m pip install -r demo/requirements.txt
+    python -m pip install -r demo/requirements.txt "transformers==4.53.3" "sentencepiece>=0.2.1,<0.3"
     python demo/verify.py
     python -m streamlit run demo/app.py
 
@@ -14,7 +14,7 @@ Open http://localhost:8501 (or the address printed by Streamlit). Use port 8502 
 
     python -m streamlit run demo/app.py --server.port 8502
 
-Set NLP_MODEL_DIR if your artifact is elsewhere. The local model weights are not committed. The demo supports single comments, small CSV batches, corrective action suggestions, and measured evaluation results. No production access or external inference API. Runtime verification on the student's Mac remains pending.
+Set and export NLP_MODEL_DIR to the absolute path of the extracted `model` directory before running verification or starting Streamlit if your artifact is elsewhere (for example, `export NLP_MODEL_DIR="$HOME/Desktop/NLP_FINAL_PROJECT/artifacts/model"`). The local model weights are not committed. The demo supports single comments, small CSV batches, corrective action suggestions, and measured evaluation results. No production access or external inference API. The project owner confirmed native Python 3.12 verification and dashboard launch on Apple Silicon. Local scores matched exported Colab probe scores within 0.002.
 
 ## Docker alternative (recommended if macOS pip cannot install PyTorch)
 Start Docker Desktop. From the repository root:

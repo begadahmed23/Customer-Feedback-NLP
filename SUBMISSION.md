@@ -11,11 +11,12 @@
 - [x] Joint XLM-R fine-tuning; held-out test and separately authored challenge evaluation, recorded in `Feedback_Intelligence_NLP_Executed.ipynb`.
 - [x] Streamlit single-feedback and CSV batch demo source.
 - [x] Reliable export/recovery code tested with a synthetic archive: exact reconstruction, corrupt and missing part rejection.
-- [ ] Recover the original trained artifact or rerun the notebook on Colab GPU and export the **new** model and measurements.
-- [ ] Verify the exported weights and exercise the demo on the actual submission computer.
+- [x] Reran the recovery notebook in Colab and exported the new model; the six-part archive passed full SHA-256 and ZIP verification on the student's Mac.
+- [x] Native Python 3.12 model verification passed on the student's Apple Silicon Mac (probe scores matched within 0.002); the owner confirmed the Streamlit dashboard opened.
+- [ ] Save the latest executed recovery notebook with outputs from Colab; include it in the submission alongside the matching archive.
 - [ ] Record the actual working demo and include the video. Fill in all three student names and IDs before submission.
 
-## Measured December 12 run (historical, synthetic data)
+## Measured results (December 12 original and December 17/18 recovery run, synthetic data)
 
 | Split | Model | Sentiment accuracy | Sentiment macro F1 | Aspect micro F1 |
 |---|---|---:|---:|---:|
@@ -36,9 +37,9 @@ The 3,600 synthetic comments use separate lexical/template families across train
 2. From the repository root: `python3 recover_export.py /path/to/manifest.json --destination ~/NLP-Project`.
 3. If the script identifies a damaged or missing part, download that one part again. Do not open or submit a partially recovered archive.
 4. Verify/extract the reconstructed ZIP in a clean destination. Example: `unzip -t ~/NLP-Project/NLP_Feedback_Results.zip`, then unzip into `~/NLP-Project` (ensure no old model or results will be overwritten).
-5. Start Docker Desktop and follow `demo/README.md`. Run the verification command first. The rerun model includes saved probe scores and its own evaluation CSV; the demo explicitly labels historical results if model-associated results are unavailable.
+5. Follow the native Python 3.12 instructions in `demo/README.md` (Docker is optional). Run the verification command first. The rerun model includes saved probe scores and its own evaluation CSV; the demo explicitly labels historical results if model-associated results are unavailable.
 
-**Note:** GPU rerun, package installation and actual inference are not verified in this workspace. Do not claim the rerun scores match historical results until they are measured.
+**Verification:** The owner provided the recovery run comparison CSV, matching the historical metrics, plus the exact archive reconstruction and Mac inference pass logs. The local dashboard launch was confirmed by the owner. The executed recovery notebook and final video still need to be included in the submission.
 
 ## Final files to submit
 
